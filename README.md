@@ -19,8 +19,8 @@ phir browser mein `http://localhost:8000` kholo. `node build.js` sirf `pictures/
 - `public/js/kites.js` — har patang ka design (kaghaz, baans, patti, dum). `kite3d.js` — hawa mein kaghaz.
 - `public/js/world.js` — aasman, shehr, chhat, roshni. `people.js` — log. `net.js` — online kamray. `audio.js` — awazein.
 - `public/style.css` — poori look: rang aur font upar ki lines mein.
-- `pictures/` — tayyar tasveerein: `kites-*.zip` patangein, `roof-*.zip` har chhat ka aasman, shehr aur farsh, `people.zip` log.
-- `tools/` — woh scripts jin se yeh tasveerein bani (Blender/Python aur Node).
+- `pictures/` — tayyar tasveerein: `kites-*.zip` patangein, `kite-light.zip` kaghaz par roshni (apni rangi hui patang ke liye), `roof-*.zip` har chhat ka aasman, shehr aur farsh, `people.zip` log.
+- `tools/` — woh scripts jin se yeh tasveerein bani (Blender/Python aur Node). Patangein: `gen/kitegeo.js` (shakal), `gen/kitelight.py` (tana hua kaghaz aur roshni), `gen/tassel.py` (phumman), phir `mkkites.js`.
 
 ## Credits
 
