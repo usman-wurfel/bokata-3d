@@ -26,6 +26,11 @@ def lay(d,n,out,light,hz):
     im=cv2.imread(p,-1).astype(np.float32); im/=65535 if im.max()>300 else 255; a=im[:,:,3]; rgb=im[:,:,2::-1]; z=cv2.imread(sorted(glob.glob(f'{L}{d}/{n}_z_*.exr'))[-1],-1); z=z[...,0] if z.ndim==3 else z; _,b=hazecol(light); W=b.shape[0]; h=np.stack([np.interp(np.arange(rgb.shape[1])/rgb.shape[1]*W,np.arange(W),b[:,i]) for i in range(3)],1)[None]
     if light=='night': h=h*.75+np.array([.05,.035,.02])
     z=np.where(a<.01,np.nan,np.minimum(z,20000)); z=np.where(np.isnan(z),1e5,z); f=(1-np.exp(-z/hz))[...,None]*.95; c=rgb*(1-f)+h*f; g=c.mean(-1,keepdims=True); c=np.clip(g+(c-g)*1.08,0,1)
+    # the lowest rows are drawn on downwards in the game: melt them sideways first, so that they do not become stripes
+    if n!='tow':
+        H=c.shape[0]; q=np.concatenate([c*a[...,None],a[...,None]],2)
+        for i in range(12): r=int(6+i*13)|1; row=q[H-12+i]; pad=np.concatenate([row[-r:],row,row[:r]]); m=cv2.blur(pad,(1,r)) if 0 else np.stack([np.convolve(pad[:,j],np.ones(r)/r,'same') for j in range(4)],1); q[H-12+i]=m[r:-r]
+        a=q[...,3]; c=q[...,:3]/np.maximum(a[...,None],1e-3)
     k=a[...,None]; bl=cv2.blur(c*k,(9,9))/np.maximum(cv2.blur(k,(9,9)).reshape(k.shape),1e-3); c=np.where(k>.004,c,np.where(cv2.blur(k,(9,9)).reshape(k.shape)>.002,bl,h)); wr(out,np.concatenate([c,k],2).astype(np.float32),80)
 def roof(l):
     for n in('floor','own'):

@@ -3,7 +3,17 @@ import sys, os; os.environ['OPENCV_IO_ENABLE_OPENEXR']='1'; sys.path.insert(0,'/
 from city import *
 a=sys.argv[sys.argv.index('--')+1:]; LIGHT,FAR,WID,SPP,OUT=a[0],a[1],int(a[2]),int(a[3]),a[4]; only=a[5].split(',') if len(a)>5 else ['tow','mid','far']; os.makedirs(OUT,exist_ok=True); R=random.Random(11); s=reset(); s.cycles.samples=SPP; ms=mats(); C=s.collection
 from lights import light; LT=light(LIGHT,ms)
-SP=dict(khet=(.72,(.30,.34,.10)),barf=(.55,(.42,.40,.36)),sahil=(0,(.62,.54,.42),1)).get(FAR,(0,(.5,.47,.42))); N=city.near(5,*SP); G={k:mesh(k,N[k],ms) for k in('tow','mid','hid','own','sway')}; groups=dict(tow=[G['tow']],mid=[G['mid']],far=[],none=[G['hid'],G['own'],G['sway']])
+SP=dict(khet=(.94,(.30,.34,.10)),barf=(.55,(.42,.40,.36)),sahil=(0,(.62,.54,.42),1)).get(FAR,(0,(.5,.47,.42))); N=city.near(5,*SP); G={k:mesh(k,N[k],ms) for k in('tow','mid','hid','own','sway')}; groups=dict(tow=[G['tow']],mid=[G['mid']],far=[],none=[G['hid'],G['own'],G['sway']])
+if FAR=='khet' and 'mid' in only:   # mustard close by
+    g8=MB(); n8=26.
+    for i in range(-10,11):
+        for j in range(-10,11):
+            x,y=i*n8+4,j*n8+7; r=math.hypot(x,y)
+            if r<44 or r>232: continue
+            t=R.random(); k=R.uniform(.85,1.1); c=(.74*k,.60*k,.035) if t<.66 else (.14*k,.27*k,.05) if t<.9 else (.33*k,.25*k,.16); g8.quad((x+.8,y+.8,-13.05),(x+n8-.8,y+.8,-13.05),(x+n8-.8,y+n8-.8,-13.05),(x+.8,y+n8-.8,-13.05),PN,c)
+            if t<.66:
+                for _ in range(90): p,q=x+R.uniform(1,n8-1),y+R.uniform(1,n8-1); w=R.uniform(.4,1.); g8.quad((p-w,q,-13.05),(p+w,q,-13.05),(p+w,q+.2,-12.),(p-w,q+.2,-12.),PN,(c[0]*1.1,c[1]*1.08,.04))
+    groups['mid'].append(mesh('khet8',g8,ms))
 # people
 PC=[(.80,.78,.72),(.08,.25,.45),(.72,.10,.16),(.88,.62,.08),(.10,.36,.22),(.55,.62,.68),(.40,.16,.36),(.90,.88,.84),(.86,.38,.06),(.62,.45,.30)]
 def crowd():
