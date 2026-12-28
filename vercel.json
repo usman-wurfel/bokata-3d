@@ -1,0 +1,1 @@
+{"framework":null,"installCommand":"","buildCommand":"node build.js","outputDirectory":"public","headers":[{"source":"/(k|w|f|lib)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
