@@ -10,7 +10,7 @@ const AIR={fly:15.5,pull:14.8,idle:5.03,wind:7.45,g:1.33,slack:2.2,c0:.075,c1:.4
 const hand=k=>{if(!k.hand){const l=clamp(k.lf,3,9);k.hand={m:.92+.016*Math.min(10,k.sp),turn:2.9+.42*Math.min(9.5,k.tn),right:.9+.085*l,settle:.03+.032*Math.max(0,l-4),free:1.22-.05*l,sway:.55-.03*l}}return k.hand};
 const wrapA=d=>Math.atan2(Math.sin(d),Math.cos(d)),lag=(dt,s)=>1-Math.exp(-dt/s),_sk={},_at=new THREE.Vector3(),_aq=new THREE.Vector3();
 // far kites are drawn a little larger than life, so that you can tell them apart
-const kSize=d=>.44*Math.pow(Math.max(6,d),.56);
+let KZ=1;const kz=()=>KZ=Math.min(innerWidth,innerHeight)<520?1.28:1;kz();addEventListener('resize',kz);const kSize=d=>.56*KZ*Math.pow(Math.max(6,d),.56);
 class Flier{
  constructor(o){Object.assign(this,{cuts:0,home:0,lost:0,pts:0,streak:0,best:0,wear:0,ls:0,rs:0,imm:2.5,out:0,inp:{},flyT:0,ph:rnd(9),jh:0,jt:9,js:1,spin:1,w:0,lv:0,sag:.4,bow:0,x:0,y:0,D:20,vs:0,vu:0,wo:0,wa:0,L:15,az:0,alt:.6,ai:{t:0,m:'roam'}},o);
   this.hm=this.hm??(this.hu||this.net?1:0);this.h=new THREE.Vector3(this.pos[0]+.16,this.pos[1]+1.98,this.pos[2]-.42);this.P=new THREE.Vector3();this.N=new THREE.Vector3(0,1,0);this.bd=new THREE.Vector3();this.bs=.5;this.C=Array.from({length:NS+1},()=>({x:0,y:0,d:0,z:0}));
